@@ -1,0 +1,8 @@
+---
+term: "Static shell"
+related: [partial-prerendering]
+---
+
+The part of a page Next.js can render at build time and serve from the CDN before any
+request-specific work happens. On this site the shell *is* the whole page, which the
+build enforces with `ensureStatic = "navigation"`.

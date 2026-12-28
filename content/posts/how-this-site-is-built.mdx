@@ -1,0 +1,73 @@
+---
+title: "How this site is built"
+date: 2026-12-27
+updated: 2026-12-28
+description: "A walk through the stack: Next.js, MDX files on disk, Tailwind, and nothing else."
+tags: [nextjs, meta, react]
+---
+
+I wanted the smallest stack that still felt pleasant to write in and maintain. Here's
+where I landed.
+
+## Content as files
+
+Posts live in `content/posts/*.mdx` and notes in `content/notes/*.mdx`. Each file
+starts with a little YAML <Term id="frontmatter">frontmatter</Term>:
+
+```yaml
+---
+title: "How this site is built"
+date: 2026-12-27
+description: "A walk through the stack."
+tags: [nextjs, meta]
+draft: false
+---
+```
+
+The folder is pulled into the bundle with <Term id="turbopack">Turbopack</Term>'s `import.meta.glob`,[^1] so saving a
+file hot-reloads the page while I write. A single loader validates the frontmatter and
+sorts everything by date. Tags are derived from the entries themselves, so there's no
+separate taxonomy to keep in sync.
+
+## Rendering
+
+[`next-mdx-remote`](https://github.com/hashicorp/next-mdx-remote) compiles the MDX
+on the server. A few plugins do the heavy lifting:
+
+1. `remark-gfm` for tables, task lists and footnotes.
+2. `rehype-slug` + `rehype-autolink-headings` so every heading is linkable — hover
+   one to see the `#`.
+3. `rehype-pretty-code` for syntax highlighting via Shiki, with a light and a dark
+   theme baked into the HTML as CSS variables.[^2]
+
+```tsx showLineNumbers
+export async function renderMDX(source: string) {
+  "use cache";
+  const { content } = await compileMDX({ source, components, options });
+  return content;
+}
+```
+
+<Callout>
+  The `"use cache"` directive (part of <Term id="cache-components">Cache Components</Term>)
+  is what lets Next.js prerender every page at build time even though compiling MDX is
+  asynchronous work.
+</Callout>
+
+## Styling
+
+Tailwind CSS v4 with a handful of semantic tokens (`bg`, `fg`, `muted`, `faint`, `border`)
+defined as CSS variables, flipped by a `.dark` class that `next-themes` manages. Headings
+are set in a serif; everything else in a sans. Long-form text uses `@tailwindcss/typography`
+with light overrides.
+
+## Deploying
+
+The repository is connected to Vercel. Every push to `main` builds and deploys; there's
+nothing to configure.
+
+[^1]: `import.meta.glob` is a Vite-compatible API that Turbopack supports; it is not
+    available when building with webpack. See the
+    [Turbopack reference](https://nextjs.org/docs/app/api-reference/turbopack).
+[^2]: Shiki emits both themes as `--shiki-light` / `--shiki-dark` custom properties on each
+    token, and a few lines of CSS pick one based on the `.dark` class.

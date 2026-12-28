@@ -1,0 +1,11 @@
+---
+term: "Cache Components"
+related: [static-shell, partial-prerendering]
+---
+
+The rendering model introduced in Next.js 16: data access is dynamic by default, and you
+opt specific functions or components into caching with the `"use cache"` directive.
+Anything cached can be prerendered at build time; anything else streams in at request time.
+
+This site caches its MDX compilation, which is what lets every page be a plain static
+file while still being written in Markdown.

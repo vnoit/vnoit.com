@@ -1,0 +1,159 @@
+---
+title: "Hello, world"
+date: 2026-12-20
+description: "Why this site exists, what I plan to write about, and how it's put together."
+tags: [meta, writing]
+---
+
+Every few years I rebuild my website and promise myself this is the version I'll
+actually write on. This is that version, again.
+
+## What goes here
+
+Two kinds of things:
+
+- **Posts** — longer pieces that I've thought about for a while. Edited, hopefully
+  coherent, occasionally useful.
+- **Notes** — short observations, snippets, things I want to remember. Written in
+  one sitting and published without much ceremony.
+
+Both live in plain Markdown files in a folder, which is the only content management
+system I've never grown tired of.[^2]
+
+## A small demo
+
+Code blocks are highlighted by Shiki with a theme that follows your light/dark
+preference. Everything else is an annotation on the opening fence — a `title`, and
+which lines to highlight:
+
+```ts title="src/lib/format.ts" {3}
+export function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(iso));
+}
+```
+
+````md
+```ts title="src/lib/format.ts" {3}
+```
+````
+
+### Line numbers
+
+`showLineNumbers` adds them. `showLineNumbers{40}` starts counting at 40, which is
+handy when quoting the middle of a file:
+
+```tsx title="src/app/blog/[slug]/page.tsx" showLineNumbers{40} {3-5}
+export default function PostPage({ params }: Props) {
+  return (
+    <Suspense fallback={<ArticleSkeleton />}>
+      <Post params={params} />
+    </Suspense>
+  );
+}
+```
+
+### Highlighting words
+
+Wrap a pattern in slashes to spotlight every occurrence, or only some of them with
+`/word/1-2`:
+
+```py title="sieve.py" /sieve/ /limit/1-2
+def sieve(limit: int) -> list[int]:
+    flags = [True] * (limit + 1)
+    for n in range(2, int(limit**0.5) + 1):
+        if flags[n]:
+            flags[n * n :: n] = [False] * len(flags[n * n :: n])
+    return [n for n in range(2, limit + 1) if flags[n]]
+```
+
+### Before and after
+
+Give highlighted lines an id — `{4}#remove {5}#add` — to colour them like a diff while
+keeping the language's own highlighting:
+
+```go title="server.go" {4}#remove {5}#add
+func (s *Server) handleUser(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	user, err := s.users.Find(ctx, r.PathValue("id"))
+	if err != nil { http.Error(w, err.Error(), 500); return }
+	if err != nil { http.Error(w, "not found", http.StatusNotFound); return }
+	json.NewEncoder(w).Encode(user)
+}
+```
+
+Or paste a real diff:
+
+```diff title="git diff src/lib/content.ts"
+- const files = await readdir(path.join(process.cwd(), "content", kind));
++ const files = import.meta.glob("/content/**/*.{md,mdx}", { eager: true, query: "?raw" });
+```
+
+### Any language, with captions
+
+Shell sessions, config, SQL, CSS — if Shiki knows the grammar (it knows ~200), it
+works. A `caption` sits under the block:
+
+```bash title="Terminal"
+npm run build
+npx vercel deploy --prod
+```
+
+```yaml title="frontmatter" caption="Only title and date are required."
+title: "Hello, world"
+date: 2026-12-20
+tags: [meta, writing]
+draft: false
+```
+
+```sql title="recent-posts.sql" caption="Captions take Markdown-ish prose, but keep them short."
+select slug, title, published_at
+from posts
+where published_at <= now()
+order by published_at desc
+limit 5;
+```
+
+```css
+.prose :is(h2, h3):hover .anchor {
+  opacity: 1;
+}
+```
+
+A fence without a language stays plain, and long lines scroll instead of wrapping:
+
+```
+This is plain text. No colours, no numbers — useful for logs or ASCII diagrams.
+GET /blog/hello-world 200 in 12ms (next.js: 3ms, application-code: 9ms) — a deliberately long line to show horizontal scrolling.
+```
+
+Inline code is plain by default (`npm run dev`), but a trailing <code>{"{:ts}"}</code>
+highlights it: `await getEntries("posts"){:ts}` or `.prose .anchor { opacity: 0 }{:css}`.
+
+GitHub-flavoured Markdown works too:
+
+| Thing | Status |
+| ----- | ------ |
+| Tables | ✅ |
+| Task lists | ✅ |
+| Footnotes | ✅[^1] |
+
+<Callout type="tip" title="Custom components">
+  Because this is MDX, posts can drop in React components like this callout
+  whenever plain Markdown isn't enough.
+</Callout>
+
+> Simplicity is prerequisite for reliability.
+>
+> — Edsger W. Dijkstra
+
+## Subscribe
+
+There's an [RSS feed](/feed.xml) if you'd like new posts and notes delivered the
+old-fashioned way.
+
+[^1]: Footnotes are rendered by `remark-gfm`; the `[n]` markers are styled after Wikipedia's.
+[^2]: The folder is `content/`, and the files are bundled at build time — see
+    [How this site is built](/blog/how-this-site-is-built).

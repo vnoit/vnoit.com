@@ -1,0 +1,104 @@
+---
+title: "Embedding images, videos and posts"
+date: 2026-12-28
+description: "How to put images, YouTube videos, X and LinkedIn posts and other embeds into a post on this site."
+tags: [meta, writing]
+---
+
+Posts are plain MDX, so media is either regular Markdown or a small component. This post
+is a living reference: view its source in `content/posts/embedding-media.mdx`.
+
+## Images
+
+Drop files into `public/images/` and use normal Markdown. The title in quotes becomes the
+caption, and local images are measured at build time so they render through `next/image`
+— resized, served as AVIF/WebP, and with no layout shift.
+
+![Diagram of the content pipeline: MDX files are compiled into static HTML](/images/content-pipeline.png "The whole site, in one diagram.")
+
+```md
+![Alt text for screen readers](/images/content-pipeline.png "Optional caption")
+```
+
+For more control there's an `<Image>` component with the same auto-sizing:
+
+```mdx
+<Image src="/images/content-pipeline.png" alt="Pipeline" caption="Caption" priority />
+```
+
+Remote images (`https://…`) work too, but as plain `<img>` tags.
+
+## YouTube
+
+Paste the video URL or id. Only a thumbnail is loaded until someone presses play, so a
+post with three videos doesn't ship three copies of YouTube's player.
+
+<YouTube url="https://www.youtube.com/watch?v=jNQXAC9IVRw" title="Me at the zoo" caption="The first video ever uploaded to YouTube." />
+
+```mdx
+<YouTube url="https://www.youtube.com/watch?v=jNQXAC9IVRw" title="Me at the zoo" start={5} />
+```
+
+## X posts
+
+By default a post is fetched once at build time through X's <Term id="oembed">oEmbed</Term>
+endpoint and rendered as a static card: no X scripts, no trackers, works without JavaScript.[^1]
+
+<XPost url="https://x.com/vercel/status/1628832338187636740" />
+
+```mdx
+<XPost url="https://x.com/vercel/status/1628832338187636740" />
+```
+
+If the post relies on attached images or video, opt into X's official widget with
+`interactive` — this loads X's embed script for that page.
+
+```mdx
+<XPost url="https://x.com/vercel/status/1628832338187636740" interactive />
+```
+
+## LinkedIn posts
+
+LinkedIn offers no public API for posts, so this one is LinkedIn's own embed frame (the
+post must be public). Paste the link you get from "Copy link to post", or the whole
+`<iframe>` snippet from "Embed this post".
+
+<LinkedInPost url="https://www.linkedin.com/posts/vercel_nextjs-163-support-on-vercel-activity-7490784232831909889-UgaJ" height={620} />
+
+```mdx
+<LinkedInPost url="https://www.linkedin.com/posts/vercel_nextjs-163-support-on-vercel-activity-7490784232831909889-UgaJ" height={620} />
+<LinkedInPost url='<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7490784232831909889" height="620" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>' />
+<LinkedInPost url="…" compact height={420} />
+```
+
+The frame can't learn the post's height from LinkedIn, so it is fixed. The snippet from
+"Embed this post" carries the value LinkedIn computed for that post, and `height` (default
+560) overrides it. Round up when in doubt: spare height is just empty space below the card,
+while a frame that's too short gets a scrollbar. `compact` is LinkedIn's "less text" variant.
+
+## Self-hosted video and other embeds
+
+Put video files in `public/videos/`. With `autoPlay` a clip behaves like a GIF (muted and
+looping); otherwise it gets normal controls.
+
+```mdx
+<Video src="/videos/demo.mp4" poster="/images/demo-poster.jpg" caption="Short demo" />
+<Video src="/videos/cursor.webm" autoPlay />
+```
+
+Anything else with an embed URL — Vimeo, CodePen, CodeSandbox, Google Maps, Spotify — goes
+through `<Embed>`:
+
+```mdx
+<Embed src="https://player.vimeo.com/video/76979871" title="Vimeo: The New Vimeo Player" />
+<Embed src="https://codepen.io/team/codepen/embed/PNaGbb" title="CodePen demo" height={400} />
+```
+
+<Callout type="tip">
+  All embeds accept a `caption`, and every one of them is a normal React component in
+  `src/components/embeds/` — easy to tweak or extend.
+</Callout>
+
+[^1]: X's *syndication* API, which most embed libraries relied on, started returning
+    `403 Forbidden` in late 2026; the public oEmbed endpoint at `publish.x.com/oembed`
+    still works and needs no credentials.

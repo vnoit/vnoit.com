@@ -1,0 +1,15 @@
+---
+title: "Git aliases I actually use"
+date: 2026-12-26
+tags: [git, tools]
+---
+
+Three aliases that have survived every dotfiles cleanup:
+
+```bash
+git config --global alias.lg "log --oneline --graph --decorate -20"
+git config --global alias.undo "reset --soft HEAD~1"
+git config --global alias.wip "commit -am wip --no-verify"
+```
+
+`undo` is the one I'd miss most.

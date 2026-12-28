@@ -1,0 +1,294 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Class-based dark mode, toggled on <html> by next-themes. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #faf9f6;
+  --fg: #1b1a18;
+  --muted: #6b6761;
+  --faint: #f1efea;
+  --border: #e6e3dd;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #151412;
+  --fg: #e7e4de;
+  --muted: #9b968e;
+  --faint: #1f1e1b;
+  --border: #2e2c28;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings avoid a lone word on the last line; running text avoids ragged orphans. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+/* Long-form text uses the site palette rather than the typography plugin's neutral greys. */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--fg);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-kbd: var(--fg);
+  --tw-prose-code: var(--fg);
+  --tw-prose-pre-code: var(--fg);
+  --tw-prose-pre-bg: var(--faint);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+/* The typography plugin wraps blockquotes in curly quotes; attributions read better without them. */
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+  content: none;
+}
+
+/* Footnotes (remark-gfm): Wikipedia-style [1] reference markers. */
+.prose sup:has(> a[data-footnote-ref]) {
+  line-height: 0;
+}
+.prose a[data-footnote-ref] {
+  color: var(--muted);
+  font-size: 0.78em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+  scroll-margin-top: 6rem;
+}
+.prose a[data-footnote-ref]::before {
+  content: "[";
+}
+.prose a[data-footnote-ref]::after {
+  content: "]";
+}
+.prose a[data-footnote-ref]:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose a[data-footnote-ref]:target {
+  background-color: color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 2px;
+}
+.prose section[data-footnotes] li {
+  scroll-margin-top: 6rem;
+}
+/* The footnote heading is visually hidden, so a rule and smaller type mark the section. */
+.prose section[data-footnotes] {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  font-size: 0.9em;
+}
+
+/* Glossary terms linked from posts (<Term>), and the entry you jumped to. */
+.prose a.term {
+  color: inherit;
+  text-decoration: underline dotted var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+.prose a.term:hover {
+  text-decoration-color: var(--fg);
+}
+.glossary-term:target,
+.glossary-term[data-active] {
+  margin: -0.75rem -1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--faint);
+}
+
+/* Heading anchors appended by rehype-autolink-headings. */
+.prose .anchor {
+  margin-left: 0.4em;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.prose :is(h2, h3, h4, h5, h6):hover .anchor,
+.prose .anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Code blocks from rehype-pretty-code (dual theme via CSS variables). */
+.prose code[data-theme],
+.prose code[data-theme] span {
+  color: var(--shiki-light, var(--fg));
+}
+.dark .prose code[data-theme],
+.dark .prose code[data-theme] span {
+  color: var(--shiki-dark, var(--fg));
+}
+
+.prose figure[data-rehype-pretty-code-figure] {
+  margin-block: 1.5em;
+}
+.prose figure[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+  padding-block: 1rem;
+  padding-inline: 0;
+  overflow-x: auto;
+  font-size: 0.875em;
+  line-height: 1.65;
+  /* Minimal horizontal scrollbar: thin, border-coloured, a touch stronger on hover. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.prose figure[data-rehype-pretty-code-figure] pre:hover {
+  scrollbar-color: color-mix(in srgb, var(--muted) 55%, var(--border)) transparent;
+}
+/* Fallback for WebKit browsers without `scrollbar-width` support (older Safari). */
+.prose figure[data-rehype-pretty-code-figure] pre::-webkit-scrollbar {
+  height: 6px;
+}
+.prose figure[data-rehype-pretty-code-figure] pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+.prose figure[data-rehype-pretty-code-figure] pre::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border);
+}
+.prose figure[data-rehype-pretty-code-figure] pre:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 55%, var(--border));
+}
+.prose figure[data-rehype-pretty-code-figure] code {
+  display: grid;
+  background: transparent;
+  padding: 0;
+  counter-reset: line;
+}
+.prose pre [data-line] {
+  padding-inline: 1rem;
+  border-left: 2px solid transparent;
+}
+.prose pre [data-highlighted-line] {
+  background-color: color-mix(in srgb, var(--fg) 7%, transparent);
+  border-left-color: var(--muted);
+}
+.prose [data-highlighted-chars] {
+  border-radius: 0.25rem;
+  background-color: color-mix(in srgb, var(--fg) 12%, transparent);
+  padding: 0.1em 0.25em;
+}
+.prose code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--muted);
+}
+.prose code[data-line-numbers-max-digits="2"] > [data-line]::before {
+  width: 2rem;
+}
+.prose code[data-line-numbers-max-digits="3"] > [data-line]::before {
+  width: 2.5rem;
+}
+/* `{4}#remove {5}#add` colours highlighted lines like a diff. */
+.prose pre [data-highlighted-line-id="add"] {
+  background-color: color-mix(in srgb, #22c55e 14%, transparent);
+  border-left-color: #22c55e;
+}
+.prose pre [data-highlighted-line-id="remove"] {
+  background-color: color-mix(in srgb, #ef4444 12%, transparent);
+  border-left-color: #ef4444;
+}
+.prose [data-rehype-pretty-code-caption] {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+/* Title bar: language icon and file name on the left, copy button on the right. */
+.prose .code-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: var(--faint);
+  padding: 0.3rem 0.5rem 0.3rem 0.75rem;
+  color: var(--muted);
+}
+.prose .code-title [data-rehype-pretty-code-title] {
+  flex: 1 1 auto;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.prose .code-title + .code-block > pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Overlay copy button (blocks without a title): always visible on touch devices,
+   revealed on hover/focus elsewhere. The title-bar variant is always visible. */
+@media (hover: hover) {
+  .code-block .code-copy {
+    opacity: 0;
+    transition: opacity 120ms ease, color 120ms ease;
+  }
+  .code-block:hover .code-copy,
+  .code-block .code-copy:focus-visible,
+  .code-block .code-copy[data-copied] {
+    opacity: 1;
+  }
+}
