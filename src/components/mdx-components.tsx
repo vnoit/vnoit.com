@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { CodeFigure } from "@/components/code-figure";
+import { DedupeDiagram } from "@/components/diagrams/dedupe-diagram";
 import { Embed } from "@/components/embeds/embed";
 import { MdxImage } from "@/components/embeds/mdx-image";
 import { Video } from "@/components/embeds/video";
@@ -118,6 +119,7 @@ export const mdxComponents = {
   table: Table,
   // Components available in MDX by name
   Callout,
+  DedupeDiagram,
   Embed,
   Image: MdxImage,
   Term,

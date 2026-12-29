@@ -1,0 +1,47 @@
+---
+title: "Dedupe"
+date: 2026-12-29
+tags: [english, programming]
+---
+
+**Dedupe** is short for *deduplicate*: removing repeated copies so only one of each remains.
+
+```text
+[3, 1, 3, 2, 1]  →  dedupe  →  [3, 1, 2]
+```
+
+In JavaScript, a `Set` does this for you, because it only keeps unique values:
+
+```js
+const numbers = [3, 1, 3, 2, 1];
+const unique = [...new Set(numbers)]; // [3, 1, 2]
+```
+
+## Example: looking up user names
+
+Say an orders table stores only user ids, and the names come from a user service. The same
+user can have many orders, so calling the service once per row asks for the same name again
+and again. Dedupe the ids first, and each user is fetched only once.
+
+<DedupeDiagram />
+
+Then use those names to fill in every row.
+
+## The "de-" prefix
+
+The prefix **de-** means "undo" or "remove". You see it in a lot of words:
+
+- frost → defrost
+- activate → deactivate
+- compress → decompress
+- serialize → deserialize
+- bug → debug
+
+So *debug* literally means "remove bugs", though in practice it covers finding them too.
+
+<Callout type="note">
+
+Not every "de-" word is an undo, though. In *deploy*, *describe*, *depend* and *deprecate*, the
+"de" is just part of the word. For example, *deploy* doesn't mean "undo a ploy".
+
+</Callout>
