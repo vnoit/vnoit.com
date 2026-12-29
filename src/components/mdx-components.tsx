@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { CodeFigure } from "@/components/code-figure";
+import { ArrayTypesDiagram } from "@/components/diagrams/array-types-diagram";
 import { DedupeDiagram } from "@/components/diagrams/dedupe-diagram";
 import { SmokeAlarmDiagram } from "@/components/diagrams/smoke-alarm-diagram";
 import { Embed } from "@/components/embeds/embed";
@@ -119,6 +120,7 @@ export const mdxComponents = {
   img: MdxImage,
   table: Table,
   // Components available in MDX by name
+  ArrayTypesDiagram,
   Callout,
   DedupeDiagram,
   Embed,

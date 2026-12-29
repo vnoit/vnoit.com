@@ -1,0 +1,45 @@
+---
+title: "Homogeneous vs heterogeneous"
+date: 2026-12-29
+tags: [english, programming]
+---
+
+**Homogeneous** means every part is the same kind.
+
+**Heterogeneous** means the parts are of different kinds.
+
+Both words come from Greek: *homo* = same, *hetero* = different, *genos* = kind.
+
+## Example: an array
+
+`[1, 2, 3]` is homogeneous, because every item is a number. `[1, "a", true]` is heterogeneous,
+because it mixes a number, a string and a boolean.
+
+<ArrayTypesDiagram />
+
+With a homogeneous array, you can treat every item the same way:
+
+```ts
+const numbers = [1, 2, 3];
+
+numbers.map((n) => n * 2); // [2, 4, 6]
+```
+
+With a heterogeneous array, you have to check what each item is first:
+
+```ts
+const mixed = [1, "a", true];
+
+mixed.map((item) => {
+  if (typeof item === "number") return item * 2;
+  if (typeof item === "string") return item.toUpperCase();
+  return !item;
+}); // [2, "A", false]
+```
+
+<Callout type="note">
+
+Homogeneous is simpler and more predictable. Heterogeneous is more flexible, but you pay to
+handle the differences.
+
+</Callout>
