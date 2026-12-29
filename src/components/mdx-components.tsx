@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { CodeFigure } from "@/components/code-figure";
 import { Embed } from "@/components/embeds/embed";
-import { LinkedInPost } from "@/components/embeds/linkedin-post";
 import { MdxImage } from "@/components/embeds/mdx-image";
 import { Video } from "@/components/embeds/video";
 import { XPost } from "@/components/embeds/x-post";
@@ -88,7 +87,6 @@ export const mdxComponents = {
   Callout,
   Embed,
   Image: MdxImage,
-  LinkedInPost,
   Term,
   Tweet: XPost,
   Video,

@@ -74,9 +74,6 @@ function fallbackNodes(node: MdxJsxNode): Content[] {
     const id = stringAttr("id");
     if (id) url = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
   }
-  if (url?.startsWith("<iframe")) {
-    url = url.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-  }
   if (!url) {
     const label = stringAttr("caption") ?? stringAttr("title") ?? stringAttr("id");
     return label ? [{ type: "text", value: label }] : [];

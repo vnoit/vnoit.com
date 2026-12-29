@@ -1,7 +1,7 @@
 ---
 title: "Embedding images, videos and posts"
 date: 2026-12-28
-description: "How to put images, YouTube videos, X and LinkedIn posts and other embeds into a post on this site."
+description: "How to put images, YouTube videos, X posts and other embeds into a post on this site."
 tags: [meta, writing]
 ---
 
@@ -56,25 +56,6 @@ If the post relies on attached images or video, opt into X's official widget wit
 ```mdx
 <XPost url="https://x.com/vercel/status/1628832338187636740" interactive />
 ```
-
-## LinkedIn posts
-
-LinkedIn offers no public API for posts, so this one is LinkedIn's own embed frame (the
-post must be public). Paste the link you get from "Copy link to post", or the whole
-`<iframe>` snippet from "Embed this post".
-
-<LinkedInPost url="https://www.linkedin.com/posts/vercel_nextjs-163-support-on-vercel-activity-7490784232831909889-UgaJ" height={620} />
-
-```mdx
-<LinkedInPost url="https://www.linkedin.com/posts/vercel_nextjs-163-support-on-vercel-activity-7490784232831909889-UgaJ" height={620} />
-<LinkedInPost url='<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7490784232831909889" height="620" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>' />
-<LinkedInPost url="…" compact height={420} />
-```
-
-The frame can't learn the post's height from LinkedIn, so it is fixed. The snippet from
-"Embed this post" carries the value LinkedIn computed for that post, and `height` (default
-560) overrides it. Round up when in doubt: spare height is just empty space below the card,
-while a frame that's too short gets a scrollbar. `compact` is LinkedIn's "less text" variant.
 
 ## Self-hosted video and other embeds
 

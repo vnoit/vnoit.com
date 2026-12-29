@@ -2,8 +2,9 @@ import { MediaFigure } from "./media-figure";
 
 /**
  * Generic iframe for anything with an embed URL: Vimeo, CodePen, CodeSandbox,
- * Google Maps, Spotify, etc. Give it an `aspect` ratio or a fixed `height`. Loads
- * eagerly for the same reason as `<LinkedInPost>` (see there).
+ * Google Maps, Spotify, etc. Give it an `aspect` ratio or a fixed `height`. The
+ * frame loads eagerly on purpose: Next streams the post body and React moves it into
+ * place, and a `loading="lazy"` iframe moved while deferred can get stuck and never load.
  */
 export function Embed({
   src,
