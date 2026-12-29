@@ -19,12 +19,6 @@ export interface Entry {
   readingMinutes: number;
 }
 
-export interface Page {
-  title: string;
-  description?: string;
-  body: string;
-}
-
 export interface TagSummary {
   tag: string;
   count: number;
@@ -103,20 +97,6 @@ export async function getTags(): Promise<TagSummary[]> {
 export async function getEntriesByTag(tag: string): Promise<Entry[]> {
   const all = await getAllEntries();
   return all.filter((entry) => entry.tags.includes(tag));
-}
-
-/** A standalone page such as `content/about.mdx`. */
-export async function getPage(name: string): Promise<Page | null> {
-  const file = `/content/${name}.mdx`;
-  const raw = files[file] ?? files[`/content/${name}.md`];
-  if (raw === undefined) return null;
-
-  const { data, content } = matter(raw);
-  return {
-    title: requireString(data.title, "title", file),
-    description: optionalString(data.description),
-    body: content,
-  };
 }
 
 export function slugifyTag(tag: string): string {
