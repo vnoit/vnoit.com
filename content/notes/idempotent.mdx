@@ -1,0 +1,71 @@
+---
+title: "Idempotent"
+date: 2026-12-29
+tags: [english, programming]
+---
+
+**Idempotent** means that doing something once or doing it many times leaves the same result.
+
+- **A lift call button is idempotent.** Press it once or ten times, the lift comes once.
+- **A TV power button is not.** Each press flips the state.
+
+## Example: a database update
+
+```sql
+UPDATE users SET status = 'active' WHERE id = 1;     -- idempotent
+UPDATE products SET stock = stock - 1 WHERE id = 1;  -- not
+```
+
+Say a shop has 10 of a product in stock, and you run each query five times:
+
+- **The first query sets a value.** The status is `'active'` after the first run, and still
+  `'active'` after the fifth.
+- **The second query changes a value.** Every run takes away another 1, so the stock drops from
+  10 to 5.
+
+<IdempotentDiagram />
+
+<Callout type="note">
+
+This matters because it makes retries safe. If a request times out, you don't know whether it
+reached the server. If the operation is idempotent, you can send it again without causing damage.
+
+</Callout>
+
+## Is DELETE idempotent?
+
+Say you call `DELETE /users/5` twice. The first call returns 200 and the second returns 404. Is
+that idempotent? There are two ways to look at it:
+
+- **By the response: no.** You sent the same request twice and got two different answers.
+- **By the state on the server: yes.** After one call or five, user 5 is gone.
+
+<DeleteDiagram />
+
+HTTP takes the second view. [Its spec](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2)
+defines idempotent by the effect on the server, and says the response might differ. So `DELETE`
+is idempotent, and it's safe to retry.
+
+## Other HTTP methods
+
+`DELETE` isn't the only idempotent one. Here is how the common methods split:
+
+- **Idempotent:** `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` and `TRACE`.
+- **Usually not:** `POST` and `PATCH`.
+
+`POST` often creates something new, so sending it twice can create two. `PATCH` depends on the
+change: "set the status to active" is idempotent, but "take 1 from the stock" is not.
+
+## Where the word comes from
+
+Latin *idem* (same) + *potent* (power) = "same power". It is a maths term from 1870, not
+everyday English, so you will mostly meet it in technical writing. It is pronounced
+"eye-dem-POH-tent".
+
+"Power" here is the maths kind, where you multiply a number by itself again and again. Most
+numbers change when you do that, but 1 stays the same:
+
+- **1 is idempotent:** 1 × 1 = 1, and 1 × 1 × 1 = 1. However many times you do it, you get 1.
+- **2 is not idempotent:** 2 × 2 = 4, and 2 × 2 × 2 = 8. You get a different number each time.
+
+So "same power" means that every power of the number gives you the same number back.

@@ -3,6 +3,7 @@ import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { CodeFigure } from "@/components/code-figure";
 import { ArrayTypesDiagram } from "@/components/diagrams/array-types-diagram";
 import { DedupeDiagram } from "@/components/diagrams/dedupe-diagram";
+import { DeleteDiagram, IdempotentDiagram } from "@/components/diagrams/idempotent-diagram";
 import { SmokeAlarmDiagram } from "@/components/diagrams/smoke-alarm-diagram";
 import { Embed } from "@/components/embeds/embed";
 import { MdxImage } from "@/components/embeds/mdx-image";
@@ -123,7 +124,9 @@ export const mdxComponents = {
   ArrayTypesDiagram,
   Callout,
   DedupeDiagram,
+  DeleteDiagram,
   Embed,
+  IdempotentDiagram,
   Image: MdxImage,
   SmokeAlarmDiagram,
   Term,
