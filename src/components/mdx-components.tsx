@@ -22,6 +22,27 @@ const calloutLabels: Record<CalloutType, string> = {
   warning: "Warning",
 };
 
+const calloutIconColors: Record<CalloutType, string> = {
+  note: "text-muted",
+  tip: "text-emerald-600 dark:text-emerald-400",
+  warning: "text-amber-600 dark:text-amber-400",
+};
+
+const calloutIcons: Record<CalloutType, ReactNode> = {
+  note: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </>
+  ),
+  tip: (
+    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4" />
+  ),
+  warning: (
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" />
+  ),
+};
+
 export function Callout({
   type = "note",
   title,
@@ -35,7 +56,19 @@ export function Callout({
     <aside
       className={`not-prose my-6 rounded-md border-l-4 px-4 py-3 text-[0.95em] leading-relaxed ${calloutStyles[type]}`}
     >
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
+        <svg
+          className={`size-4 shrink-0 ${calloutIconColors[type]}`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {calloutIcons[type]}
+        </svg>
         {title ?? calloutLabels[type]}
       </p>
       <div className="[&>p]:my-1 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">{children}</div>
