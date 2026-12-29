@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { CodeFigure } from "@/components/code-figure";
 import { DedupeDiagram } from "@/components/diagrams/dedupe-diagram";
+import { SmokeAlarmDiagram } from "@/components/diagrams/smoke-alarm-diagram";
 import { Embed } from "@/components/embeds/embed";
 import { MdxImage } from "@/components/embeds/mdx-image";
 import { Video } from "@/components/embeds/video";
@@ -122,6 +123,7 @@ export const mdxComponents = {
   DedupeDiagram,
   Embed,
   Image: MdxImage,
+  SmokeAlarmDiagram,
   Term,
   Tweet: XPost,
   Video,

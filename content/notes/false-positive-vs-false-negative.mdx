@@ -1,0 +1,94 @@
+---
+title: "False positive vs false negative"
+date: 2026-12-29
+tags: [testing]
+---
+
+A **false positive** is when a unit test says "yes, found a bug" but there was actually no bug there.
+
+A **false negative** is when a unit test says "no, no bug here" but there was actually a bug there.
+
+## Reading the two words
+
+Each word in the name answers a separate question.
+
+The second word is **what the test said**. *Positive* means "I found it", and *negative* means
+"I found nothing". They don't mean good and bad here: a positive result is usually bad news,
+because it means a bug.
+
+The first word is **whether the test was right**. *True* means it was right, and *false* means
+it was wrong.
+
+Put them together, starting from the second word:
+
+- **False positive:** the test said it found a bug (*positive*), but it was wrong (*false*). There
+  was no bug.
+- **False negative:** the test said it found nothing (*negative*), but it was wrong (*false*).
+  There was a bug.
+
+The other two names work the same way. A **true positive** is a real bug that the test caught,
+and a **true negative** is working code that the test passed.
+
+## Example 1: a smoke alarm
+
+Take a smoke alarm. It's a test for one thing: is there a fire?
+
+If steam from a hot shower sets it off, that's a false positive. If the battery is dead and
+it stays silent through a real fire, that's a false negative.
+
+<SmokeAlarmDiagram />
+
+<Callout type="note">
+
+The false positive is annoying. The false negative is dangerous.
+
+</Callout>
+
+## Example 2: a unit test
+
+A unit test is also a test for one thing: is there a bug? So a failing test is the "yes,
+found a bug", and a passing test is the "no, no bug here".
+
+**False positive:** the test fails, but the code is fine.
+
+```ts title="copyright-year.ts"
+export function copyrightYear() {
+  return new Date().getFullYear();
+}
+```
+
+```ts title="copyright-year.test.ts"
+import { copyrightYear } from "./copyright-year";
+
+test("returns the current year", () => {
+  expect(copyrightYear()).toBe(2026);
+});
+```
+
+This passes all through 2026, then fails on 1 January 2027. Nothing is broken except the test,
+which hardcoded the year.
+
+**False negative:** the test passes, but the code has a bug.
+
+```ts title="apply-discount.ts"
+export function applyDiscount(price: number, percent: number) {
+  return price - percent; // should be price - (price * percent) / 100
+}
+```
+
+```ts title="apply-discount.test.ts"
+import { applyDiscount } from "./apply-discount";
+
+test("takes 10% off", () => {
+  expect(applyDiscount(100, 10)).toBe(90);
+});
+```
+
+10% of 100 happens to be 10, so the wrong formula gives the right answer. Try a price of 200
+and you get 190 instead of 180.
+
+<Callout type="note">
+
+The false positive wastes your time. The false negative ships the bug.
+
+</Callout>
