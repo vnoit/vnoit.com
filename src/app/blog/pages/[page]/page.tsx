@@ -29,7 +29,7 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <div>
-      <PageHeader title={`Blog — page ${page}`} description="Long-form posts, in reverse chronological order." />
+      <PageHeader title={`Blog — page ${page}`} />
       <YearList entries={getPageEntries(posts, page)} emptyMessage="No posts yet." />
       <Pagination basePath="/blog" page={page} totalPages={totalPages} />
     </div>

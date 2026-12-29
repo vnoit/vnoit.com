@@ -7,7 +7,7 @@ import { getPageCount, getPageEntries } from "@/lib/pagination";
 
 export const metadata: Metadata = {
   title: "Notes",
-  description: "Short, informal thoughts. Less polished than posts, more polished than a tweet.",
+  description: "Notes by Vinoth (Vnoit).",
 };
 
 export default async function NotesPage() {
@@ -16,7 +16,7 @@ export default async function NotesPage() {
 
   return (
     <div>
-      <PageHeader title="Notes" description={metadata.description} />
+      <PageHeader title="Notes" />
       <YearList entries={getPageEntries(notes, 1)} emptyMessage="No notes yet." />
       <Pagination basePath="/notes" page={1} totalPages={totalPages} />
     </div>

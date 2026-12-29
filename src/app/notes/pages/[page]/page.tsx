@@ -29,7 +29,7 @@ export default async function NotesPage({ params }: Props) {
 
   return (
     <div>
-      <PageHeader title={`Notes — page ${page}`} description="Short, informal thoughts. Less polished than posts, more polished than a tweet." />
+      <PageHeader title={`Notes — page ${page}`} />
       <YearList entries={getPageEntries(notes, page)} emptyMessage="No notes yet." />
       <Pagination basePath="/notes" page={page} totalPages={totalPages} />
     </div>
