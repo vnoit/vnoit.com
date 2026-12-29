@@ -5,7 +5,7 @@ export type Kind = "posts" | "notes";
 export interface Entry {
   kind: Kind;
   slug: string;
-  /** URL path, e.g. `/blog/hello-world` or `/notes/first-note`. */
+  /** URL path, e.g. `/blog/hello-world` or `/notes/false-positive-vs-false-negative`. */
   url: string;
   title: string;
   /** ISO date, `YYYY-MM-DD`. */
