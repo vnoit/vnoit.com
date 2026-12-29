@@ -1,22 +1,13 @@
-import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { SocialIcon } from "@/components/social-icons";
 import { site } from "@/lib/site";
 
-// Reading the clock directly would block prerendering; a long-lived cache entry is fine for a year.
-async function getCurrentYear(): Promise<number> {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
-
-export async function Footer() {
-  const year = await getCurrentYear();
-  const { nav, links, tagline } = site.footer;
+export function Footer() {
+  const { nav, links } = site.footer;
 
   return (
-    <footer className="mx-auto w-full max-w-2xl px-5 pb-10 pt-16 text-sm text-muted">
-      <div className="flex flex-col items-center gap-4 border-t border-border pt-8">
+    <footer className="mx-auto w-full max-w-2xl px-5 pb-10 pt-24 text-sm text-muted sm:pt-32">
+      <div className="flex flex-col items-center gap-4">
         {nav.length > 0 ? (
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {nav.map(({ href, label }) => (
@@ -52,15 +43,6 @@ export async function Footer() {
             })}
           </ul>
         ) : null}
-        <p className="text-center leading-relaxed">
-          © {year} {site.author.name}
-          {tagline ? (
-            <>
-              {" "}
-              <span aria-hidden="true">·</span> {tagline}
-            </>
-          ) : null}
-        </p>
       </div>
     </footer>
   );

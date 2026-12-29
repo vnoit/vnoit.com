@@ -34,8 +34,6 @@ export const site = {
       { label: "Email", href: `mailto:${author.email}`, icon: "email" },
       { label: "RSS feed", href: "/feed.xml", icon: "rss" },
     ] satisfies readonly FooterLink[],
-    // Shown after the copyright line; set to "" to drop it.
-    tagline: "Crafted with care.",
   },
 } as const;
 
