@@ -20,10 +20,6 @@ Then open <http://localhost:3000>.
 - About page: [`src/app/about/page.tsx`](./src/app/about/page.tsx)
 - Name, description and links: [`src/lib/site.ts`](./src/lib/site.ts)
 - Diagrams used in notes: [`src/components/diagrams`](./src/components/diagrams)
-- Agent skills for the writing voice, notes, diagrams and commit messages, plus a reference of the
-  MDX components and Markdown features a post can use: [`.github/skills`](./.github/skills) for
-  Copilot, mirrored in [`.claude/skills`](./.claude/skills) for Claude Code. Keep the two copies
-  identical.
 
 ## Find me
 
